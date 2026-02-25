@@ -23,14 +23,16 @@ The logic is implemented as a reusable Python module (`src/ltv_analysis.py`) and
 
 ## Methodology
 
-1. Filter to settled transactions within the analysis window  
-2. Define **cohort** as the user’s first payment month  
-3. Compute per-cohort and per-month:
-   - Retention rate  
-   - Active user ARPU  
-4. Calculate: Monthly LTV = Retention Rate × ARPU
-5. Compute cumulative LTV across months  
-6. Extend missing retention values using a simple multiplicative decay forecast  
+- Cohort assignment based on each user’s first transaction month  
+- Retention matrix computed by cohort and months-since-acquisition  
+- ARPU calculation using active-user revenue normalization  
+- Monthly and cumulative LTV curves for cohort comparison  
+- Retention forecast extension using multiplicative decay modeling  
+
+---
+
+## Example Outputs
+![Cohort LTV](assets/ltv_plot.png)
 
 ---
 
